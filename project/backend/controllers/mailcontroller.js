@@ -1,32 +1,30 @@
 import dotenv from "dotenv";
 import nodemailer from "nodemailer";
-import express from "express";
 dotenv.config();
-//mailcontroller
+
 const sendMail = async ({ to, subject, text }) => {
+  //transporter setup
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: "vikaskumar20012001@gmail.com",
+      pass: process.env.PASSWORD, // Make sure to set PASS in your .env file
+    },
+  });
 
-
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: "abhaypratapsingh875099@gmail.com",
-    pass: "Sonisharma1",
-  },
-});
- const mailOptions = {
-  from: "abhaypratapsingh875099@gmail.com",
+  const mailOptions = {
+    from: "vikaskumar20012001@gmail.com",
     to: to,
     subject: subject,
     text: text,
   };
 
-try {
+  try {
     const info = await transporter.sendMail(mailOptions);
-    console.log("Email sent: " + info.response);
+    console.log("email sent: " + info.response);
   } catch (error) {
-    console.log("Error sending email: " + error);
-  } 
-
-
+    console.log("error sending email:", error);
+  }
 };
+
 export default sendMail;
