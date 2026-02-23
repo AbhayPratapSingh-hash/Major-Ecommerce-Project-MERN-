@@ -32,7 +32,7 @@ const Card = ({ product, onQuickView }) => {
         <svg
           key={i}
           className={`w-5 h-5 ${
-            i <= Math.round(rating) ? "text-yellow-400" : "text-gray-300"
+            i <= Math.round(rating) ? "text-[#E0C097]" : "text-gray-200"
           }`}
           fill="currentColor"
           viewBox="0 0 20 20"
@@ -45,57 +45,57 @@ const Card = ({ product, onQuickView }) => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden w-72 group transform transition-transform duration-300 hover:-translate-y-2 relative">
-      <figure className="relative w-full h-48 overflow-hidden">
+    <div className="bg-[#FDFDFD] rounded-[6px] border border-[#eeeeee] overflow-hidden w-72 group relative transition-all duration-300 hover:shadow-lg hover:scale-[1.02]">
+      <figure className="relative w-full h-64 overflow-hidden bg-gray-50">
         <img
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+          className="w-full h-full object-cover transition-all duration-500 ease-in-out group-hover:scale-105 group-hover:blur-[4px]"
           src={product.thumbnail}
           alt={product.title}
         />
-        <div className="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+        <div className="absolute top-3 right-3 bg-[#E0C097] text-[#121212] text-xs font-medium px-3 py-1 rounded-[4px]">
           {product.discountPercentage.toFixed(0)}% OFF
         </div>
-        <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute inset-0 bg-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
           <button
             onClick={() => onQuickView && onQuickView(product)}
-            className="bg-white text-gray-800 px-4 py-2 rounded-lg font-bold"
+            className="bg-white/30 backdrop-blur-md border border-white/40 text-[#121212] px-6 py-2 rounded-[4px] font-medium hover:bg-white/50 transition-all shadow-sm"
           >
             Quick View
           </button>
         </div>
       </figure>
-      <div className="p-4 flex flex-col grow">
+      <div className="p-5 flex flex-col grow">
         <h2
-          className="text-lg font-semibold text-gray-800 truncate"
+          className="text-base font-medium text-[#121212] truncate font-sans"
           title={product.title}
         >
           {product.title}
         </h2>
         <div className="flex items-center mt-2">
           <div className="flex">{renderStars(product.rating)}</div>
-          <span className="ml-2 text-sm text-gray-600">
+          <span className="ml-2 text-xs text-gray-400">
             ({product.rating.toFixed(1)})
           </span>
         </div>
-        <div className="mt-2 flex items-baseline">
-          <p className="text-xl font-bold text-gray-900">${discountedPrice}</p>
-          <p className="ml-2 text-sm text-gray-500 line-through">
+        <div className="mt-3 flex items-baseline space-x-2">
+          <p className="text-lg font-semibold text-[#121212]">${discountedPrice}</p>
+          <p className="text-sm text-gray-400 line-through decoration-gray-300">
             ${product.price.toFixed(2)}
           </p>
         </div>
-        <div className="mt-4 grow flex items-end">
+        <div className="mt-5 pt-4 border-t border-gray-50 grow flex items-end">
           {productInCart ? (
-            <div className="w-full flex items-center justify-between">
+            <div className="w-full flex items-center justify-between bg-gray-50 rounded-[4px] p-1 border border-gray-100">
               <button
                 onClick={() => dispatch(decreaseQuantity(product))}
-                className="px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
+                className="w-8 h-8 flex items-center justify-center text-[#121212] hover:bg-white rounded-[3px] transition-colors"
               >
                 -
               </button>
-              <span className="text-lg font-semibold">{quantity}</span>
+              <span className="text-sm font-medium text-[#121212]">{quantity}</span>
               <button
                 onClick={() => dispatch(increaseQuantity(product))}
-                className="px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
+                className="w-8 h-8 flex items-center justify-center text-[#121212] hover:bg-white rounded-[3px] transition-colors"
               >
                 +
               </button>
@@ -103,7 +103,7 @@ const Card = ({ product, onQuickView }) => {
           ) : (
             <button
               onClick={() => dispatch(addToCart(product))}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-bold transition-colors duration-300"
+              className="w-full bg-[#121212] hover:bg-gray-800 text-white px-4 py-2.5 rounded-[4px] text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md"
             >
               Add to Cart
             </button>

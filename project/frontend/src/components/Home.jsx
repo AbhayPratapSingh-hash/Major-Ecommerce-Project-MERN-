@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import Card from "./Card";
 import products from "../product-api/product";
-import { Filter, Grid3x3, LayoutGrid } from "lucide-react";
+import { Filter, Grid3x3, LayoutGrid, X } from "lucide-react";
 
 const Home = () => {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [gridColumns, setGridColumns] = useState(3);
+  const [quickViewProduct, setQuickViewProduct] = useState(null);
 
   // Get unique categories
   const categories = [
@@ -58,8 +59,8 @@ const Home = () => {
                     onClick={() => setSelectedCategory(category)}
                     className={`px-4 py-1.5 rounded-full font-medium text-sm transition-all duration-300 whitespace-nowrap border ${
                       selectedCategory === category
-                        ? "bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-200"
-                        : "bg-white text-gray-600 border-gray-200 hover:border-violet-400 hover:text-violet-600"
+                        ? "bg-[#121212] text-white border-[#121212] shadow-md"
+                        : "bg-white text-gray-600 border-gray-200 hover:border-gray-400 hover:text-[#121212]"
                     }`}
                   >
                     {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -74,7 +75,7 @@ const Home = () => {
                 onClick={() => setGridColumns(2)}
                 className={`p-1.5 rounded-md transition-all duration-300 ${
                   gridColumns === 2
-                    ? "bg-white text-violet-600 shadow-sm ring-1 ring-gray-200"
+                    ? "bg-white text-[#121212] shadow-sm ring-1 ring-gray-200"
                     : "text-gray-400 hover:text-gray-600"
                 }`}
                 title="2 Columns"
@@ -85,7 +86,7 @@ const Home = () => {
                 onClick={() => setGridColumns(3)}
                 className={`p-1.5 rounded-md transition-all duration-300 ${
                   gridColumns === 3
-                    ? "bg-white text-violet-600 shadow-sm ring-1 ring-gray-200"
+                    ? "bg-white text-[#121212] shadow-sm ring-1 ring-gray-200"
                     : "text-gray-400 hover:text-gray-600"
                 }`}
                 title="3 Columns"
@@ -96,7 +97,7 @@ const Home = () => {
                 onClick={() => setGridColumns(4)}
                 className={`p-1.5 rounded-md transition-all duration-300 ${
                   gridColumns === 4
-                    ? "bg-white text-violet-600 shadow-sm ring-1 ring-gray-200"
+                    ? "bg-white text-[#121212] shadow-sm ring-1 ring-gray-200"
                     : "text-gray-400 hover:text-gray-600"
                 }`}
                 title="4 Columns"
@@ -132,7 +133,7 @@ const Home = () => {
             }`}
           >
             {filteredProducts.map((product) => (
-              <Card key={product.id} product={product} />
+              <Card key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
           </div>
         ) : (
@@ -143,6 +144,31 @@ const Home = () => {
           </div>
         )}
       </div>
+
+      {/* Quick View Modal */}
+      {quickViewProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+          <div 
+            className="absolute inset-0" 
+            onClick={() => setQuickViewProduct(null)}
+          ></div>
+          <div className="relative bg-[#FDFDFD] rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col justify-center items-center p-2 animate-in fade-in zoom-in duration-200">
+            <button
+              onClick={() => setQuickViewProduct(null)}
+              className="absolute top-4 right-4 z-20 p-2 bg-white/80 backdrop-blur-md rounded-full text-[#121212] hover:bg-gray-100 hover:text-red-600 transition-all border border-gray-200 shadow-sm"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            <div className="w-full h-full flex items-center justify-center bg-gray-50/50 rounded-md overflow-hidden">
+              <img
+                src={quickViewProduct.thumbnail}
+                alt={quickViewProduct.title}
+                className="max-h-[80vh] w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
